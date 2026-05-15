@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Face-API: Captura Inteligente Dinámica</title>
+    <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #121212; color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
+        .container { position: relative; width: 640px; }
+        #video-container { position: relative; width: 640px; height: 480px; border-radius: 15px; overflow: hidden; box-shadow: 0 0 20px rgba(0,0,0,0.5); }
+        video, canvas { position: absolute; top: 0; left: 0; width: 640px; height: 480px; }
+        .controls { margin-bottom: 20px; width: 100%; display: flex; gap: 10px; }
+        input { flex: 1; padding: 12px; border-radius: 8px; border: none; background: #222; color: white; }
+        button { padding: 12px 25px; border-radius: 8px; border: none; background: #007bff; color: white; cursor: pointer; font-weight: bold; }
+        button:disabled { background: #444; }
+        .instruction-banner { margin-top: 15px; padding: 15px; border-radius: 10px; background: #1e1e1e; width: 100%; text-align: center; font-size: 1.2rem; border-bottom: 4px solid #007bff; }
+        #resultado { display: none; background: #000; padding: 10px; font-family: monospace; font-size: 11px; max-height: 100px; overflow: auto; width: 100%; margin-top: 10px; color: #0f0; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="controls">
+            <input type="text" id="token-input" placeholder="Pega tu Token JWT aquí...">
+            <button id="btn-iniciar" disabled>Cargando IA...</button>
+        </div>
+
+        <div id="video-container">
+            <video id="video" autoplay muted playsinline></video>
+            <canvas id="overlay"></canvas>
+        </div>
+
+        <div id="status" class="instruction-banner">Iniciando sistema...</div>
+        <pre id="resultado"></pre>
+    </div>
+
+    <canvas id="canvas-capture" width="640" height="480" style="display:none;"></canvas>
+
+<script>
+    const video = document.getElementById('video');
+    const overlay = document.getElementById('overlay');
+    const status = document.getElementById('status');
+    const btn = document.getElementById('btn-iniciar');
+    const tokenInput = document.getElementById('token-input');
+    const canvasCap = document.getElementById('canvas-capture');
+
+    let etapa = "REPOSO"; 
+    let capturas = [];
+    let detectando = false;
+
+    async function cargarModelos() {
+        const MODEL_URL = 'https://raw.githubusercontent.com/justadudewhohacks/face-api.js/master/weights';
+        try {
+            await Promise.all([
+                faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
+                faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),
+                faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL)
+            ]);
+            
+            const stream = await navigator.mediaDevices.getUserMedia({ video: {} });
+            video.srcObject = stream;
+            
+            btn.innerText = "Comenzar Registro";
+            btn.disabled = false;
+            status.innerText = "Listo. Pulsa el botón para empezar.";
+            iniciarLoop();
+        } catch (e) {
+            status.innerText = "Error cargando modelos o cámara.";
+        }
+    }
+
+// Dibujar el círculo y detectar rostro constantemente
+async function iniciarLoop() {
+    const ctx = overlay.getContext('2d');
+
+    // Sincronizar tamaño
+    overlay.width = video.videoWidth || 640;
+    overlay.height = video.videoHeight || 480;
+    
+    setInterval(async () => {
+        const displaySize = { width: video.videoWidth, height: video.videoHeight };
+        
+        const deteccion = await faceapi.detectSingleFace(video, new faceapi.TinyFaceDetectorOptions())
+            .withFaceLandmarks()
+            .withFaceDescriptor();
+
+        ctx.clearRect(0, 0, overlay.width, overlay.height);
+
+        // --- CANDADO DE SEGURIDAD ---
+        // Si el proceso ya inició y de repente no hay rostro detectado: RESET
+        if (!deteccion && (etapa === "PROCESANDO_FRONTAL" || etapa === "ESPERANDO_GIRO")) {
+            console.warn("Seguridad: Rostro perdido. Reiniciando proceso.");
+            etapa = "REPOSO";
+            capturas = []; // Borramos lo que llevábamos
+            btn.disabled = false;
+            status.innerText = "⚠️ Rostro perdido. Proceso cancelado. Reintenta pulsando el botón.";
+            status.style.borderColor = "#ff4444";
+            return; // Salimos de esta iteración del loop
+        }
+
+        if (deteccion) {
+            const resizedDeteccion = faceapi.resizeResults(deteccion, displaySize);
+            const box = resizedDeteccion.detection.box;
+
+            // Dibujar círculo
+            ctx.beginPath();
+            const centerX = box.x + box.width / 2;
+            const centerY = box.y + box.height / 2;
+            const radius = (box.width / 2) * 1.2;
+
+            ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+            ctx.lineWidth = 4;
+            // Cambiamos a verde si está detectando bien durante el proceso
+            ctx.strokeStyle = (etapa === "PROCESANDO_FRONTAL" || etapa === "ESPERANDO_GIRO") ? "#00ff00" : "#007bff";
+            if (etapa === "ESPERANDO_GIRO") ctx.strokeStyle = "#ffc107"; // Amarillo para el giro
+            ctx.stroke();
+
+            // Lógica de captura automática
+            if (etapa === "PROCESANDO_FRONTAL") {
+                const orientacion = calcularOrientacion(resizedDeteccion.landmarks);
+                if (orientacion === "FRONTAL") {
+                    hacerCaptura(resizedDeteccion, "FRONTAL");
+                    etapa = "ESPERANDO_GIRO";
+                    status.innerText = "✅ Frontal detectada. Ahora gira la cabeza (Sin tapar tu rostro)";
+                    status.style.borderColor = "#ffc107";
+                }
+            } 
+            else if (etapa === "ESPERANDO_GIRO") {
+                const orientacion = calcularOrientacion(resizedDeteccion.landmarks);
+                if (orientacion === "DERECHA" || orientacion === "IZQUIERDA") {
+                    hacerCaptura(resizedDeteccion, orientacion);
+                    etapa = "FINALIZADO";
+                    status.innerText = "✅ Giro detectado. Enviando...";
+                    status.style.borderColor = "#00ff00";
+                    enviarAlBack();
+                }
+            }
+        }
+    }, 100);
+}
+
+    function calcularOrientacion(landmarks) {
+        const nose = landmarks.getNose()[3]; // Punta de la nariz
+        const jawLeft = landmarks.getJawOutline()[0];
+        const jawRight = landmarks.getJawOutline()[16];
+
+        const distIzquierda = nose.x - jawLeft.x;
+        const distDerecha = jawRight.x - nose.x;
+        const ratio = distIzquierda / distDerecha;
+
+        if (ratio > 1.8) return "DERECHA";
+        if (ratio < 0.55) return "IZQUIERDA";
+        return "FRONTAL";
+    }
+
+    function hacerCaptura(deteccion, tipo) {
+        const ctx = canvasCap.getContext('2d');
+        ctx.drawImage(video, 0, 0, 640, 480);
+        capturas.push({
+            direccion: tipo,
+            reconocimiento: Array.from(deteccion.descriptor),
+            //direccionCara: deteccion.landmarks.positions.map(p => ({ x: Math.round(p.x), y: Math.round(p.y) })),
+            //imagenBase64: canvasCap.toDataURL('image/jpeg', 0.7)
+        });
+    }
+
+    btn.addEventListener('click', () => {
+        if (!tokenInput.value) return alert("Ingresa el Token primero");
+        capturas = [];
+        etapa = "PROCESANDO_FRONTAL";
+        status.innerText = "Mira fijamente de frente...";
+        btn.disabled = true;
+    });
+
+    async function enviarAlBack() {
+    const token = tokenInput.value;
+    
+    // Mostramos estado de carga
+    status.innerText = "Enviando datos al servidor...";
+
+    try {
+        const res = await fetch('http://localhost:8080/api/geolocalizacion/usuario/registrar', {
+            method: 'POST',
+            headers: { 
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + token 
+            },
+           body: JSON.stringify({
+    longitud: -99.56821363618283,
+    latitud: 19.1649679047195,
+    capturas: capturas 
+})
+        });
+
+        const data = await res.json();
+        
+        document.getElementById('resultado').innerText = JSON.stringify(data, null, 2);
+        document.getElementById('resultado').style.display = "block";
+
+        if (res.ok) {
+            status.innerText = "Envio Exitoso";
+            status.style.borderColor = "#28a745"; // Verde éxito
+        } else {
+            status.innerText = "Error en el servidor: " + (data.message || res.statusText);
+            status.style.borderColor = "#dc3545"; // Rojo error
+        }
+
+    } catch (e) {
+        status.innerText = "Error de conexión con el servidor.";
+        status.style.borderColor = "#dc3545";
+        console.error("Error en Fetch:", e);
+    } finally {
+        capturas = [];         
+        etapa = "REPOSO";     
+        btn.disabled = false;
+    }
+}
+
+    window.onload = cargarModelos;
+</script>
+</body>
+</html>

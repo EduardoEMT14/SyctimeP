@@ -1,0 +1,688 @@
+/* ============================================
+   REGISTRO FACIAL - CSS CON VARIABLES
+   ============================================ */
+
+/* === CONTENEDOR DE CÁMARA === */
+.camara-facial-moderno {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+}
+
+.camara-wrapper {
+    position: relative;
+    width: 100%;
+    background: var(--dark);
+}
+
+/* Contenedor de cámara */
+#camaraPlaceholderFacial,
+.camara-placeholder-moderno {
+    background: linear-gradient(135deg, var(--dark) 0%, #1a1a2e 100%);
+    min-height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Video */
+.camara-video-moderno {
+    width: 100%;
+    min-height: 380px;
+    background: var(--dark);
+    transform: scaleX(-1);
+    object-fit: cover;
+}
+
+/* Overlay */
+.camara-overlay-moderno {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Guía de rostro */
+.guia-rostro {
+    text-align: center;
+    position: relative;
+}
+
+/* CÍRCULO GUÍA */
+.circulo-guia {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    border: 3px solid var(--white);
+    margin: 0 auto;
+    box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.3);
+    animation: brilloGuia 1.5s ease-in-out infinite;
+    transition: var(--transition);
+}
+
+@keyframes brilloGuia {
+    0% {
+        box-shadow: 0 0 5px rgba(var(--primary-rgb), 0.3);
+        border-color: rgba(var(--white-rgb), 0.6);
+    }
+
+    50% {
+        box-shadow: 0 0 25px rgba(var(--primary-rgb), 0.8);
+        border-color: var(--white);
+    }
+
+    100% {
+        box-shadow: 0 0 5px rgba(var(--primary-rgb), 0.3);
+        border-color: rgba(var(--white-rgb), 0.6);
+    }
+}
+
+/* Estados del círculo */
+.circulo-guia.verde {
+    border: 3px solid var(--success);
+    background: rgba(var(--success-rgb), 0.1);
+    box-shadow: 0 0 25px rgba(var(--success-rgb), 0.5);
+    animation: none;
+}
+
+.circulo-guia.naranja {
+    border: 3px solid var(--warning);
+    background: rgba(var(--warning-rgb), 0.1);
+    box-shadow: 0 0 25px rgba(var(--warning-rgb), 0.5);
+    animation: none;
+}
+
+.circulo-guia.rojo {
+    border: 3px solid var(--danger);
+    background: rgba(var(--danger-rgb), 0.1);
+    box-shadow: 0 0 25px rgba(var(--danger-rgb), 0.5);
+    animation: none;
+}
+
+.circulo-guia.gris {
+    border: 3px solid var(--text-muted);
+    background: rgba(0, 0, 0, 0.1);
+    animation: none;
+}
+
+/* TEXTO GUÍA - visible siempre */
+.texto-guia {
+    background: rgba(0, 0, 0, 0.75);
+    color: var(--white);
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 500;
+    display: inline-block;
+    margin-top: 15px;
+}
+
+/* === BARRA DE PROGRESO === */
+.progreso-facial {
+    padding: 10px 15px;
+    background: var(--info-bg);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.progreso-bar-container {
+    flex: 1;
+    height: 8px;
+    background: var(--border-color);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progreso-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--success));
+    width: 0%;
+    border-radius: 10px;
+    transition: width var(--transition-fast);
+}
+
+.progreso-texto {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+    min-width: 45px;
+    text-align: right;
+}
+
+/* === CONTROLES DE CÁMARA === */
+#camaraControlsFacial {
+    background: var(--card-bg);
+    border-top: 1px solid var(--border-color);
+}
+
+.camara-controls-moderno {
+    padding: 12px 15px;
+    background: var(--card-bg);
+    border-top: 1px solid var(--border-color);
+}
+
+.estado-camara-moderno {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.estado-camara-moderno i {
+    font-size: 16px;
+    color: var(--primary);
+}
+
+.estado-camara-moderno span {
+    color: var(--text-primary);
+}
+
+/* === BOTÓN CERRAR CÁMARA === */
+.btn-cerrar-camara {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    background: rgba(0, 0, 0, 0.6);
+    border: none;
+    border-radius: 50%;
+    color: var(--white);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-fast);
+    z-index: 10;
+}
+
+.btn-cerrar-camara:hover {
+    background: var(--danger);
+    transform: scale(1.05);
+}
+
+/* === EMPLEADO INFO CARD === */
+.empleado-info-card {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    margin-bottom: 15px;
+}
+
+.empleado-avatar {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.empleado-avatar i {
+    font-size: 32px;
+    color: var(--white);
+}
+
+.empleado-detalles {
+    flex: 1;
+}
+
+.empleado-detalles h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.empleado-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.meta-item {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.meta-item i {
+    width: 16px;
+    color: var(--primary);
+    margin-right: 4px;
+}
+
+.empleado-estado {
+    padding-top: 10px;
+    border-top: 1px solid var(--border-color);
+}
+
+.estado-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.estado-badge.sin-registro {
+    background: rgba(var(--danger-rgb), 0.1);
+    color: var(--danger);
+}
+
+.estado-badge.registrado {
+    background: rgba(var(--success-rgb), 0.1);
+    color: var(--success);
+}
+
+.estado-badge.progreso {
+    background: rgba(var(--warning-rgb), 0.1);
+    color: var(--warning);
+}
+
+/* === PAGINACIÓN === */
+.paginacion-facial {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border-color);
+}
+
+.paginacion-info {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.paginacion-botones {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-paginacion {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: var(--text-primary);
+    font-size: 12px;
+    transition: var(--transition-fast);
+}
+
+.btn-paginacion:hover:not(:disabled) {
+    background: var(--primary);
+    color: var(--white);
+    border-color: var(--primary);
+}
+
+.btn-paginacion:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.paginacion-actual {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* Paginación estilo agrupaciones */
+.pagination-controls-agrupacion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0;
+}
+
+.btn-paginar-agrupacion {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+
+.btn-paginar-agrupacion:hover:not(:disabled) {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+.btn-paginar-agrupacion:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.paginacion-info-agrupacion {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+
+    .camara-placeholder-moderno,
+    .camara-video-moderno {
+        min-height: 320px;
+    }
+
+    .circulo-guia {
+        width: 160px;
+        height: 160px;
+    }
+
+    .texto-guia {
+        font-size: 12px;
+        padding: 6px 16px;
+    }
+
+    .placeholder-animation {
+        width: 60px;
+        height: 60px;
+    }
+
+    .placeholder-animation i {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .camara-placeholder-moderno,
+    .camara-video-moderno {
+        min-height: 280px;
+    }
+
+    .circulo-guia {
+        width: 130px;
+        height: 130px;
+    }
+
+    .texto-guia {
+        font-size: 11px;
+        padding: 5px 12px;
+    }
+
+    .placeholder-animation {
+        width: 50px;
+        height: 50px;
+    }
+
+    .placeholder-animation i {
+        font-size: 24px;
+    }
+}
+
+/* Placeholder animación */
+.placeholder-content {
+    color: var(--text-secondary);
+}
+
+.placeholder-animation {
+    width: 80px;
+    height: 80px;
+    background: rgba(var(--white-rgb), 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    animation: pulsoCamara 2s ease-in-out infinite;
+}
+
+.placeholder-animation i {
+    font-size: 36px;
+    color: var(--primary);
+}
+
+@keyframes pulsoCamara {
+    0% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+}
+
+.placeholder-content h4 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: var(--white);
+}
+
+.placeholder-content p {
+    font-size: 13px;
+    margin-bottom: 20px;
+    color: var(--text-secondary);
+}
+
+.placeholder-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+/* FORZAR CÍRCULO SIN FONDO */
+.circulo-guia,
+.circulo-guia.verde,
+.circulo-guia.naranja,
+.circulo-guia.rojo,
+.circulo-guia.gris,
+.texto-guia {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+.camara-overlay-moderno {
+    background: transparent !important;
+}
+
+/* Modal Facial */
+.facial-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 20000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.facial-container {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    max-width: 480px;
+    width: 90%;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border-color);
+}
+
+.facial-header {
+    padding: 16px 20px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.facial-header h3 {
+    margin: 0;
+    color: var(--white);
+    font-size: 1.1rem;
+}
+
+.facial-close-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: var(--white);
+    cursor: pointer;
+}
+
+.facial-content {
+    padding: 20px;
+}
+
+.camara-wrapper {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    aspect-ratio: 4/3;
+}
+
+.facial-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.facial-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.facial-circulo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.facial-circulo.verde {
+    border: 3px solid var(--success);
+}
+
+.facial-circulo.naranja {
+    border: 3px solid var(--warning);
+}
+
+.facial-circulo.rojo {
+    border: 3px solid var(--danger);
+}
+
+.facial-circulo.gris {
+    border: 3px solid var(--text-muted);
+}
+
+.facial-texto {
+    color: var(--white);
+    text-align: center;
+    font-size: 13px;
+    padding: 0 10px;
+}
+
+.facial-porcentaje {
+    color: var(--success);
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.facial-cerrar-camara {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    color: var(--white);
+    cursor: pointer;
+}
+
+.facial-estado {
+    margin-top: 16px;
+    padding: 12px;
+    background: var(--info-bg);
+    border-radius: var(--radius);
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.facial-progreso {
+    margin-top: 16px;
+    background: var(--border-color);
+    border-radius: var(--radius-sm);
+    height: 4px;
+    overflow: hidden;
+}
+
+.facial-progreso-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--success), #34d399);
+    width: 0%;
+    transition: width 0.2s;
+}
+
+/* Colores de respaldo por si no tienes CSS para los tipos */
+.resumen-detalle-icono.entrada {
+    color: #1a73e8;
+}
+
+.resumen-detalle-icono.comedor {
+    color: #f9ab00;
+}
+
+.resumen-detalle-icono.regreso {
+    color: #d93025;
+}
+
+.resumen-detalle-icono.salida {
+    color: #1e8e3e;
+}

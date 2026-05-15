@@ -1,0 +1,1555 @@
+/* Botón de justificar en tabla */
+.btn-justificar-table {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    border: none;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-justificar-table i {
+    font-size: 12px;
+}
+
+.btn-justificar-table:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
+}
+
+/* Modal de justificación profesional */
+.swal-justificacion-popup {
+    border-radius: 16px !important;
+    padding: 20px !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+}
+
+.justificacion-modal {
+    text-align: left;
+    margin-top: 10px;
+}
+
+.info-usuario {
+    background: var(--input-bg, #f8f9fa);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color, #e9ecef);
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-color, #e9ecef);
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    font-size: 13px;
+    color: var(--text-secondary, #6c757d);
+    font-weight: 500;
+}
+
+.info-label i {
+    margin-right: 8px;
+    color: var(--primary, #007bff);
+}
+
+.info-value {
+    font-size: 14px;
+    color: var(--text-primary, #333);
+}
+
+.fecha-badge {
+    background: var(--primary, #007bff);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    display: inline-block;
+}
+
+.form-group-justificacion {
+    margin-top: 15px;
+}
+
+.form-group-justificacion label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary, #333);
+    margin-bottom: 10px;
+}
+
+.form-group-justificacion label i {
+    margin-right: 8px;
+    color: var(--primary, #007bff);
+}
+
+.justificacion-textarea {
+    width: 100%;
+    border: 2px solid var(--border-color, #e9ecef);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 14px;
+    font-family: inherit;
+    resize: vertical;
+    transition: all 0.3s ease;
+    background: var(--input-bg, #fff);
+    color: var(--text-primary, #333);
+}
+
+.justificacion-textarea:focus {
+    outline: none;
+    border-color: var(--primary, #007bff);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.caracteres-restantes {
+    font-size: 11px;
+    color: var(--text-muted, #6c757d);
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.caracteres-restantes i {
+    font-size: 11px;
+}
+
+.btn-justificar-confirm {
+    padding: 10px 20px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    border-radius: 10px !important;
+    transition: all 0.3s ease !important;
+}
+
+.btn-justificar-confirm i {
+    margin-right: 8px;
+}
+
+.btn-justificar-cancel {
+    padding: 10px 20px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    border-radius: 10px !important;
+}
+
+.btn-justificar-confirm:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+.btn-justificar-cancel:hover {
+    transform: translateY(-2px);
+}
+
+/* Modal de éxito */
+.swal-success-popup {
+    border-radius: 16px !important;
+}
+
+.success-message {
+    text-align: center;
+    padding: 10px;
+}
+
+.success-message p {
+    margin-bottom: 15px;
+    font-size: 15px;
+    color: #28a745;
+}
+
+.success-details {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 10px;
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.success-details small {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: #6c757d;
+}
+
+.success-details small i {
+    color: #28a745;
+}
+
+/* Modal de error */
+.error-message {
+    text-align: center;
+    padding: 10px;
+}
+
+.error-message p {
+    margin-bottom: 10px;
+    font-size: 15px;
+    color: #dc3545;
+}
+
+.error-message small {
+    font-size: 12px;
+    color: #6c757d;
+}
+
+/* =============================================
+   MODAL DE AGRUPACIONES - ESTILOS EXCLUSIVOS
+   ============================================= */
+
+/* Overlay del modal */
+.modal-agrupaciones-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 10000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    animation: modalAgrupacionesFadeIn 0.2s ease;
+}
+
+/* Contenedor principal del modal */
+.modal-agrupaciones-container {
+    background: var(--card-bg, #ffffff);
+    border-radius: 20px;
+    width: 550px;
+    max-width: 90%;
+    max-height: 85vh;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    animation: modalAgrupacionesSlideIn 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Header del modal */
+.modal-agrupaciones-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 24px;
+    background: linear-gradient(135deg, var(--primary, #007bff) 0%, var(--primary-dark, #0056b3) 100%);
+    color: white;
+}
+
+.modal-agrupaciones-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.modal-agrupaciones-header h3 i {
+    font-size: 20px;
+}
+
+.modal-agrupaciones-close {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.modal-agrupaciones-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+}
+
+/* Body del modal */
+.modal-agrupaciones-body {
+    padding: 20px 24px;
+    flex: 1;
+    overflow-y: auto;
+    background: var(--card-bg, #ffffff);
+}
+
+/* Buscador */
+.modal-agrupaciones-search {
+    margin-bottom: 20px;
+}
+
+.modal-agrupaciones-search-input {
+    width: 100%;
+    padding: 12px 16px 12px 42px;
+    border: 2px solid var(--border-color, #e9ecef);
+    border-radius: 12px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    background: var(--input-bg, #f8f9fa);
+    color: var(--text-primary, #333);
+}
+
+.modal-agrupaciones-search-input:focus {
+    outline: none;
+    border-color: var(--primary, #007bff);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+    background: var(--card-bg, #ffffff);
+}
+
+.modal-agrupaciones-search-wrapper {
+    position: relative;
+}
+
+.modal-agrupaciones-search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted, #6c757d);
+    font-size: 14px;
+}
+
+/* Tabla de agrupaciones */
+.modal-agrupaciones-table-wrapper {
+    max-height: 350px;
+    overflow-y: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border-color, #e9ecef);
+}
+
+.modal-agrupaciones-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.modal-agrupaciones-table thead {
+    position: sticky;
+    top: 0;
+    background: var(--input-bg, #f8f9fa);
+    z-index: 1;
+}
+
+.modal-agrupaciones-table th {
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-secondary, #495057);
+    border-bottom: 2px solid var(--primary, #007bff);
+    background: var(--input-bg, #f8f9fa);
+}
+
+.modal-agrupaciones-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-color, #e9ecef);
+    color: var(--text-primary, #333);
+}
+
+.modal-agrupaciones-table tbody tr:hover {
+    background: rgba(var(--primary-rgb, 0, 123, 255), 0.05);
+    transition: background 0.2s ease;
+}
+
+/* Checkbox personalizado */
+.modal-agrupaciones-checkbox {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--primary, #007bff);
+}
+
+.modal-agrupaciones-checkbox-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* Selector todos */
+.modal-agrupaciones-select-all {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+    padding: 10px 12px;
+    background: var(--input-bg, #f8f9fa);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.modal-agrupaciones-select-all:hover {
+    background: rgba(var(--primary-rgb, 0, 123, 255), 0.08);
+}
+
+.modal-agrupaciones-select-all span {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary, #333);
+}
+
+/* Footer del modal */
+.modal-agrupaciones-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 16px 24px;
+    border-top: 1px solid var(--border-color, #e9ecef);
+    background: var(--card-bg, #ffffff);
+}
+
+.modal-agrupaciones-btn {
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.modal-agrupaciones-btn-primary {
+    background: linear-gradient(135deg, var(--primary, #007bff) 0%, var(--primary-dark, #0056b3) 100%);
+    color: white;
+}
+
+.modal-agrupaciones-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+.modal-agrupaciones-btn-secondary {
+    background: var(--input-bg, #f8f9fa);
+    color: var(--text-secondary, #6c757d);
+    border: 1px solid var(--border-color, #e9ecef);
+}
+
+.modal-agrupaciones-btn-secondary:hover {
+    background: var(--border-color, #e9ecef);
+}
+
+/* Estados vacío y carga */
+.modal-agrupaciones-empty,
+.modal-agrupaciones-loading {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-muted, #6c757d);
+}
+
+.modal-agrupaciones-empty i,
+.modal-agrupaciones-loading i {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+    display: block;
+}
+
+.modal-agrupaciones-loading .spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--border-color, #e9ecef);
+    border-top-color: var(--primary, #007bff);
+    border-radius: 50%;
+    animation: modalAgrupacionesSpin 0.8s linear infinite;
+    margin: 0 auto 16px;
+}
+
+/* Scrollbar personalizada */
+.modal-agrupaciones-table-wrapper::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.modal-agrupaciones-table-wrapper::-webkit-scrollbar-track {
+    background: var(--border-color, #e9ecef);
+    border-radius: 10px;
+}
+
+.modal-agrupaciones-table-wrapper::-webkit-scrollbar-thumb {
+    background: var(--primary, #007bff);
+    border-radius: 10px;
+}
+
+.modal-agrupaciones-table-wrapper::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark, #0056b3);
+}
+
+/* Animaciones */
+@keyframes modalAgrupacionesFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modalAgrupacionesSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes modalAgrupacionesSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .modal-agrupaciones-container {
+        width: 95%;
+        max-height: 90vh;
+    }
+
+    .modal-agrupaciones-header {
+        padding: 14px 18px;
+    }
+
+    .modal-agrupaciones-body {
+        padding: 16px 18px;
+    }
+
+    .modal-agrupaciones-footer {
+        padding: 12px 18px;
+    }
+
+    .modal-agrupaciones-table th,
+    .modal-agrupaciones-table td {
+        padding: 10px 12px;
+    }
+}
+
+.btn-paginacion {
+    background: var(--primary, #007bff);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.3s ease;
+}
+
+.btn-paginacion:hover:not(:disabled) {
+    background: var(--primary-dark, #0056b3);
+    transform: translateY(-1px);
+}
+
+.btn-paginacion:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Estilos para el modal de usuarios - Tabla completa sin scroll */
+#modalBusquedaUsuariosIncapacidad .modal-content-custom {
+    max-width: 750px;
+    width: 90%;
+}
+
+#modalBusquedaUsuariosIncapacidad .modal-body-custom {
+    padding: 20px;
+    overflow: hidden;
+}
+
+#modalBusquedaUsuariosIncapacidad .table-responsive {
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 400px;
+}
+
+#modalBusquedaUsuariosIncapacidad .config-table {
+    width: 100%;
+    min-width: 100%;
+    border-collapse: collapse;
+}
+
+#modalBusquedaUsuariosIncapacidad .config-table th,
+#modalBusquedaUsuariosIncapacidad .config-table td {
+    padding: 10px 12px;
+    white-space: nowrap;
+}
+
+/* Hacer que las columnas se ajusten automáticamente */
+#modalBusquedaUsuariosIncapacidad .config-table th {
+    background: var(--input-bg, #f8f9fa);
+    font-weight: 600;
+}
+
+/* Permitir que el contenido largo se corte con ellipsis */
+#modalBusquedaUsuariosIncapacidad .config-table td:nth-child(2) {
+    max-width: 250px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Botón de selección */
+#modalBusquedaUsuariosIncapacidad .btn-accion.seleccionar {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    background: var(--success, #28a745);
+    color: white;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+modalBusquedaUsuariosTiempoExtra
+
+/* Estilos para el modal de usuarios - Tabla completa sin scroll */
+#modalBusquedaUsuariosTiempoExtra .modal-content-custom {
+    max-width: 750px;
+    width: 90%;
+}
+
+#modalBusquedaUsuariosTiempoExtra .modal-body-custom {
+    padding: 20px;
+    overflow: hidden;
+}
+
+#modalBusquedaUsuariosTiempoExtra .table-responsive {
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 400px;
+}
+
+#modalBusquedaUsuariosTiempoExtra .config-table {
+    width: 100%;
+    min-width: 100%;
+    border-collapse: collapse;
+}
+
+#modalBusquedaUsuariosTiempoExtra .config-table th,
+#modalBusquedaUsuariosTiempoExtra .config-table td {
+    padding: 10px 12px;
+    white-space: nowrap;
+}
+
+/* Hacer que las columnas se ajusten automáticamente */
+#modalBusquedaUsuariosTiempoExtra .config-table th {
+    background: var(--input-bg, #f8f9fa);
+    font-weight: 600;
+}
+
+/* Permitir que el contenido largo se corte con ellipsis */
+#modalBusquedaUsuariosTiempoExtra .config-table td:nth-child(2) {
+    max-width: 250px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Botón de selección */
+#modalBusquedaUsuariosTiempoExtra .btn-accion.seleccionar {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    background: var(--success, #28a745);
+    color: white;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Estilos para el modal de usuarios - Tabla completa sin scroll */
+#modalBusquedaUsuariosComedor .modal-content-custom {
+    max-width: 750px;
+    width: 90%;
+}
+
+#modalBusquedaUsuariosComedor .modal-body-custom {
+    padding: 20px;
+    overflow: hidden;
+}
+
+#modalBusquedaUsuariosComedor .table-responsive {
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 400px;
+}
+
+#modalBusquedaUsuariosComedor .config-table {
+    width: 100%;
+    min-width: 100%;
+    border-collapse: collapse;
+}
+
+#modalBusquedaUsuariosComedor .config-table th,
+#modalBusquedaUsuariosComedor .config-table td {
+    padding: 10px 12px;
+    white-space: nowrap;
+}
+
+/* Hacer que las columnas se ajusten automáticamente */
+#modalBusquedaUsuariosComedor .config-table th {
+    background: var(--input-bg, #f8f9fa);
+    font-weight: 600;
+}
+
+/* Permitir que el contenido largo se corte con ellipsis */
+#modalBusquedaUsuariosComedor .config-table td:nth-child(2) {
+    max-width: 250px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Botón de selección */
+#modalBusquedaUsuariosComedor .btn-accion.seleccionar {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    background: var(--success, #28a745);
+    color: white;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Estilos para el modal de usuarios - Tabla completa sin scroll */
+#modalBusquedaUsuariosSolicitud .modal-content-custom {
+    max-width: 750px;
+    width: 90%;
+}
+
+#modalBusquedaUsuariosSolicitud .modal-body-custom {
+    padding: 20px;
+    overflow: hidden;
+}
+
+#modalBusquedaUsuariosSolicitud .table-responsive {
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 400px;
+}
+
+#modalBusquedaUsuariosSolicitud .config-table {
+    width: 100%;
+    min-width: 100%;
+    border-collapse: collapse;
+}
+
+#modalBusquedaUsuariosSolicitud .config-table th,
+#modalBusquedaUsuariosSolicitud .config-table td {
+    padding: 10px 12px;
+    white-space: nowrap;
+}
+
+/* Hacer que las columnas se ajusten automáticamente */
+#modalBusquedaUsuariosSolicitud .config-table th {
+    background: var(--input-bg, #f8f9fa);
+    font-weight: 600;
+}
+
+/* Permitir que el contenido largo se corte con ellipsis */
+#modalBusquedaUsuariosSolicitud .config-table td:nth-child(2) {
+    max-width: 250px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Botón de selección */
+#modalBusquedaUsuariosSolicitud .btn-accion.seleccionar {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    background: var(--success, #28a745);
+    color: white;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* Estilos para el modal de usuarios - Tabla completa sin scroll */
+#modalBusquedaPermisosSolicitud .modal-content-custom {
+    max-width: 750px;
+    width: 90%;
+}
+
+#modalBusquedaPermisosSolicitud .modal-body-custom {
+    padding: 20px;
+    overflow: hidden;
+}
+
+#modalBusquedaPermisosSolicitud .table-responsive {
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 400px;
+}
+
+#modalBusquedaPermisosSolicitud .config-table {
+    width: 100%;
+    min-width: 100%;
+    border-collapse: collapse;
+}
+
+#modalBusquedaPermisosSolicitud .config-table th,
+#modalBusquedaPermisosSolicitud .config-table td {
+    padding: 10px 12px;
+    white-space: nowrap;
+}
+
+/* Hacer que las columnas se ajusten automáticamente */
+#modalBusquedaPermisosSolicitud .config-table th {
+    background: var(--input-bg, #f8f9fa);
+    font-weight: 600;
+}
+
+/* Permitir que el contenido largo se corte con ellipsis */
+#modalBusquedaPermisosSolicitud .config-table td:nth-child(2) {
+    max-width: 250px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Botón de selección */
+#modalBusquedaPermisosSolicitud .btn-accion.seleccionar {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    background: var(--success, #28a745);
+    color: white;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.time-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.time-input {
+    width: 60px;
+    height: 38px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--input-bg);
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.time-separator {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--text-primary);
+}
+
+.time-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-left: 5px;
+}
+
+.info-box {
+    background: var(--input-bg);
+    border-radius: 8px;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: flex-end;
+}
+
+.filter-group {
+    flex: 1;
+    min-width: 150px;
+}
+
+.filter-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.filter-actions .btn {
+    white-space: nowrap;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .filter-group {
+        min-width: 180px;
+    }
+}
+
+@media (max-width: 768px) {
+    .filter-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-actions {
+        justify-content: flex-start;
+    }
+}
+
+/* ============================================
+   ESTILOS PARA DETALLE DE USUARIO
+   ============================================ */
+
+/* Contenedor principal */
+.user-detail-container {
+    background: #f8f9fa;
+    border-radius: 16px;
+    padding: 0;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Header del detalle */
+.user-detail-header {
+    background: linear-gradient(135deg, #096893 0%, #0a7ba8 100%);
+    padding: 24px 28px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.user-detail-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.user-detail-title i {
+    font-size: 32px;
+    opacity: 0.9;
+}
+
+.user-detail-title h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.user-detail-title p {
+    margin: 4px 0 0;
+    opacity: 0.85;
+    font-size: 13px;
+}
+
+/* Botón volver */
+.btn-back-detalle {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-back-detalle:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateX(-4px);
+}
+
+/* Filtros de fecha */
+.date-filters-card {
+    background: white;
+    padding: 20px 28px;
+    border-bottom: 1px solid #e9ecef;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.date-filters-group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.date-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f8f9fa;
+    padding: 8px 16px;
+    border-radius: 40px;
+    border: 1px solid #e9ecef;
+}
+
+.date-field i {
+    color: #096893;
+    font-size: 14px;
+}
+
+.date-field input {
+    border: none;
+    background: transparent;
+    padding: 6px 0;
+    font-size: 14px;
+    outline: none;
+}
+
+.date-field input:focus {
+    outline: none;
+}
+
+.periodo-badge {
+    background: #e3f2fd;
+    padding: 8px 18px;
+    border-radius: 40px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #096893;
+}
+
+.periodo-badge i {
+    margin-right: 8px;
+}
+
+/* Botones de acción */
+.action-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    border-radius: 40px;
+    font-size: 13px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-search {
+    background: #096893;
+    color: white;
+}
+
+.btn-search:hover {
+    background: #0a7ba8;
+    transform: translateY(-2px);
+}
+
+.btn-refresh {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-refresh:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+}
+
+/* Pestañas mejoradas */
+.tabs-container-detalle {
+    background: white;
+    padding: 0 24px;
+}
+
+.tabs-header-detalle {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 2px solid #e9ecef;
+    padding-top: 16px;
+}
+
+.tab-btn-detalle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: transparent;
+    border: none;
+    border-radius: 40px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #6c757d;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tab-btn-detalle i {
+    font-size: 14px;
+}
+
+.tab-btn-detalle:hover {
+    background: #f8f9fa;
+    color: #096893;
+}
+
+.tab-btn-detalle.active {
+    background: #096893;
+    color: white;
+    box-shadow: 0 2px 8px rgba(9, 104, 147, 0.3);
+}
+
+/* Contenido de pestañas */
+.tab-content-detalle {
+    padding: 24px;
+    background: #f8f9fa;
+    min-height: 400px;
+}
+
+.tab-pane-detalle {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.tab-pane-detalle.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Títulos de sección */
+.section-title {
+    background: linear-gradient(90deg, #096893 0%, #0a7ba8 100%);
+    padding: 12px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.section-title i {
+    color: white;
+    font-size: 18px;
+}
+
+.section-title span {
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+}
+
+/* Tablas mejoradas */
+.config-table-detalle {
+    width: 100%;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.config-table-detalle thead {
+    background: #f8f9fa;
+}
+
+.config-table-detalle th {
+    padding: 14px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #495057;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.config-table-detalle td {
+    padding: 12px;
+    font-size: 13px;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: middle;
+}
+
+.config-table-detalle tbody tr:hover {
+    background: #f8f9fa;
+}
+
+/* Badges de estado */
+.badge-estado {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.badge-success {
+    background: #d4edda;
+    color: #155724;
+}
+
+.badge-warning {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.badge-danger {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.badge-info {
+    background: #d1ecf1;
+    color: #0c5460;
+}
+
+/* Mensaje sin datos */
+.empty-data-message {
+    text-align: center;
+    padding: 48px 20px;
+    background: white;
+    border-radius: 12px;
+    color: #6c757d;
+}
+
+.empty-data-message i {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.empty-data-message p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* DataTables personalización */
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_filter {
+    margin-bottom: 16px;
+}
+
+.dataTables_wrapper .dataTables_filter input {
+    border: 1px solid #dee2e6;
+    border-radius: 30px;
+    padding: 6px 16px;
+    margin-left: 8px;
+    outline: none;
+}
+
+.dataTables_wrapper .dataTables_filter input:focus {
+    border-color: #096893;
+    box-shadow: 0 0 0 2px rgba(9, 104, 147, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .user-detail-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .date-filters-card {
+        flex-direction: column;
+    }
+
+    .date-filters-group {
+        justify-content: center;
+    }
+
+    .tabs-header-detalle {
+        justify-content: center;
+    }
+
+    .tab-btn-detalle {
+        padding: 6px 14px;
+        font-size: 11px;
+    }
+}
+
+/* Estilos para el modal de usuarios - Tabla completa sin scroll */
+#modalBusquedaUsuariosHorizontal .modal-content-custom {
+    max-width: 750px;
+    width: 90%;
+}
+
+#modalBusquedaUsuariosHorizontal .modal-body-custom {
+    padding: 20px;
+    overflow: hidden;
+}
+
+#modalBusquedaUsuariosHorizontal .table-responsive {
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 400px;
+}
+
+#modalBusquedaUsuariosHorizontal .config-table {
+    width: 100%;
+    min-width: 100%;
+    border-collapse: collapse;
+}
+
+#modalBusquedaUsuariosHorizontal .config-table th,
+#modalBusquedaUsuariosHorizontal .config-table td {
+    padding: 10px 12px;
+    white-space: nowrap;
+}
+
+/* Hacer que las columnas se ajusten automáticamente */
+#modalBusquedaUsuariosHorizontal .config-table th {
+    background: var(--input-bg, #f8f9fa);
+    font-weight: 600;
+}
+
+/* Permitir que el contenido largo se corte con ellipsis */
+#modalBusquedaUsuariosHorizontal .config-table td:nth-child(2) {
+    max-width: 250px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Botón de selección */
+#modalBusquedaUsuariosHorizontal .btn-accion.seleccionar {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    background: var(--success, #28a745);
+    color: white;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+/* Estilos para el modal de usuarios - Tabla completa sin scroll */
+#modalBusquedaUsuariosVertical .modal-content-custom {
+    max-width: 750px;
+    width: 90%;
+}
+
+#modalBusquedaUsuariosVertical .modal-body-custom {
+    padding: 20px;
+    overflow: hidden;
+}
+
+#modalBusquedaUsuariosVertical .table-responsive {
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 400px;
+}
+
+#modalBusquedaUsuariosVertical .config-table {
+    width: 100%;
+    min-width: 100%;
+    border-collapse: collapse;
+}
+
+#modalBusquedaUsuariosVertical .config-table th,
+#modalBusquedaUsuariosVertical .config-table td {
+    padding: 10px 12px;
+    white-space: nowrap;
+}
+
+/* Hacer que las columnas se ajusten automáticamente */
+#modalBusquedaUsuariosVertical .config-table th {
+    background: var(--input-bg, #f8f9fa);
+    font-weight: 600;
+}
+
+/* Permitir que el contenido largo se corte con ellipsis */
+#modalBusquedaUsuariosVertical .config-table td:nth-child(2) {
+    max-width: 250px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Botón de selección */
+#modalBusquedaUsuariosVertical .btn-accion.seleccionar {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    background: var(--success, #28a745);
+    color: white;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* Estilos para el modal de usuarios - Tabla completa sin scroll */
+#reporteTiempo-modalUsuarios .modal-content-custom {
+    max-width: 750px;
+    width: 90%;
+}
+
+#reporteTiempo-modalUsuarios .modal-body-custom {
+    padding: 20px;
+    overflow: hidden;
+}
+
+#reporteTiempo-modalUsuarios .table-responsive {
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 400px;
+}
+
+#reporteTiempo-modalUsuarios .config-table {
+    width: 100%;
+    min-width: 100%;
+    border-collapse: collapse;
+}
+
+#reporteTiempo-modalUsuarios .config-table th,
+#reporteTiempo-modalUsuarios .config-table td {
+    padding: 10px 12px;
+    white-space: nowrap;
+}
+
+/* Hacer que las columnas se ajusten automáticamente */
+#reporteTiempo-modalUsuarios .config-table th {
+    background: var(--input-bg, #f8f9fa);
+    font-weight: 600;
+}
+
+/* Permitir que el contenido largo se corte con ellipsis */
+#reporteTiempo-modalUsuarios .config-table td:nth-child(2) {
+    max-width: 250px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Botón de selección */
+#reporteTiempo-modalUsuarios .btn-accion.seleccionar {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    background: var(--success, #28a745);
+    color: white;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* Estilos para el modal de usuarios - Tabla completa sin scroll */
+#modalBusquedaUsuariosComida .modal-content-custom {
+    max-width: 750px;
+    width: 90%;
+}
+
+#modalBusquedaUsuariosComida .modal-body-custom {
+    padding: 20px;
+    overflow: hidden;
+}
+
+#modalBusquedaUsuariosComida .table-responsive {
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 400px;
+}
+
+#modalBusquedaUsuariosComida .config-table {
+    width: 100%;
+    min-width: 100%;
+    border-collapse: collapse;
+}
+
+#modalBusquedaUsuariosComida .config-table th,
+#modalBusquedaUsuariosComida .config-table td {
+    padding: 10px 12px;
+    white-space: nowrap;
+}
+
+/* Hacer que las columnas se ajusten automáticamente */
+#modalBusquedaUsuariosComida .config-table th {
+    background: var(--input-bg, #f8f9fa);
+    font-weight: 600;
+}
+
+/* Permitir que el contenido largo se corte con ellipsis */
+#modalBusquedaUsuariosComida .config-table td:nth-child(2) {
+    max-width: 250px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Botón de selección */
+#modalBusquedaUsuariosComida .btn-accion.seleccionar {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    background: var(--success, #28a745);
+    color: white;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}

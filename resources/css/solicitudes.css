@@ -1,0 +1,489 @@
+/* ============================================
+   SOLICITUDES.CSS - ESTILOS PARA SOLICITUDES
+   VERSIÓN CORREGIDA - Compatible con temas
+   ============================================ */
+
+.campo-cambio-item {
+    background: var(--input-bg);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.campo-nombre {
+    font-weight: 600;
+    color: var(--text-primary);
+    min-width: 140px;
+}
+
+.campo-valores {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* CORREGIDO: Valor antiguo ahora usa variable */
+.valor-antiguo {
+    background: rgba(var(--danger-rgb), 0.1);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: var(--danger);
+}
+
+/* CORREGIDO: Valor nuevo ahora usa variable */
+.valor-nuevo {
+    background: rgba(var(--success-rgb), 0.1);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: var(--success);
+}
+
+.flecha {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/* ============================================
+   MODAL BODY - ESTILOS CORREGIDOS
+   ============================================ */
+
+/* Estilos base para modales */
+.modal-body-custom p,
+.modal-body-custom strong,
+.modal-body-custom span,
+.modal-body-custom div,
+.modal-body-custom label {
+    color: var(--text-primary);
+}
+
+/* CORREGIDO: No sobrescribir colores de valor antiguo/nuevo */
+/* Eliminar esta regla que causaba problemas:
+.modal-body-custom .valor-antiguo,
+.modal-body-custom .valor-nuevo {
+    color: inherit;
+}
+*/
+
+/* Mejor: Mantener los colores específicos */
+.modal-body-custom .valor-antiguo {
+    color: var(--danger);
+    background: rgba(var(--danger-rgb), 0.1);
+}
+
+.modal-body-custom .valor-nuevo {
+    color: var(--success);
+    background: rgba(var(--success-rgb), 0.1);
+}
+
+.modal-body-custom .campo-nombre {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* ============================================
+   DETALLES ESPECÍFICOS
+   ============================================ */
+
+/* Para el detalle de permisos */
+#detalleEmpleado,
+#detallePermiso,
+#detalleFechas,
+#detalleDias,
+#detalleComentario {
+    color: var(--text-primary);
+}
+
+/* Para el detalle de cambios */
+#detalleCambioEmpleado,
+#detalleCambioFecha {
+    color: var(--text-primary);
+}
+
+/* ============================================
+   ESTILOS ADICIONALES PARA SOLICITUDES
+   ============================================ */
+
+/* Estados de solicitudes */
+.solicitud-estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.solicitud-estado.pendiente {
+    background: rgba(var(--warning-rgb), 0.1);
+    color: var(--warning);
+}
+
+.solicitud-estado.aprobada {
+    background: rgba(var(--success-rgb), 0.1);
+    color: var(--success);
+}
+
+.solicitud-estado.rechazada {
+    background: rgba(var(--danger-rgb), 0.1);
+    color: var(--danger);
+}
+
+.solicitud-estado.cancelada {
+    background: rgba(var(--text-muted-rgb), 0.1);
+    color: var(--text-muted);
+}
+
+/* Tarjeta de solicitud */
+.solicitud-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    transition: all 0.2s ease;
+}
+
+.solicitud-card:hover {
+    border-color: var(--primary);
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+}
+
+.solicitud-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.solicitud-tipo {
+    font-weight: 600;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.solicitud-fecha {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.solicitud-body {
+    margin-bottom: 12px;
+}
+
+.solicitud-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 13px;
+}
+
+.solicitud-info-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-secondary);
+}
+
+.solicitud-info-item i {
+    color: var(--primary);
+    font-size: 12px;
+}
+
+.solicitud-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Botones de acción en solicitudes */
+.btn-solicitud {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+}
+
+.btn-solicitud-aprobar {
+    background: rgba(var(--success-rgb), 0.1);
+    color: var(--success);
+}
+
+.btn-solicitud-aprobar:hover {
+    background: var(--success);
+    color: white;
+}
+
+.btn-solicitud-rechazar {
+    background: rgba(var(--danger-rgb), 0.1);
+    color: var(--danger);
+}
+
+.btn-solicitud-rechazar:hover {
+    background: var(--danger);
+    color: white;
+}
+
+.btn-solicitud-cancelar {
+    background: rgba(var(--text-muted-rgb), 0.1);
+    color: var(--text-muted);
+}
+
+.btn-solicitud-cancelar:hover {
+    background: var(--text-muted);
+    color: white;
+}
+
+/* Contador de solicitudes pendientes */
+.solicitudes-badge {
+    background: var(--danger);
+    color: white;
+    border-radius: 20px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-left: 8px;
+}
+
+/* Filtros de solicitudes */
+.solicitudes-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 16px;
+    background: var(--input-bg);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.filtro-group {
+    flex: 1;
+    min-width: 150px;
+}
+
+.filtro-group label {
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.filtro-select,
+.filtro-input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--text-primary);
+    font-size: 13px;
+}
+
+.filtro-select:focus,
+.filtro-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(var(--primary-rgb), 0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .campo-cambio-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .campo-valores {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .solicitud-info {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .solicitudes-filtros {
+        flex-direction: column;
+    }
+
+    .filtro-group {
+        width: 100%;
+    }
+}
+
+/* Modo oscuro - ajustes adicionales */
+[data-theme="dark"] .solicitud-card {
+    background: var(--card-bg);
+}
+
+[data-theme="dark"] .solicitud-estado.pendiente {
+    background: rgba(var(--warning-rgb), 0.15);
+}
+
+[data-theme="dark"] .solicitud-estado.aprobada {
+    background: rgba(var(--success-rgb), 0.15);
+}
+
+[data-theme="dark"] .solicitud-estado.rechazada {
+    background: rgba(var(--danger-rgb), 0.15);
+}
+
+[data-theme="dark"] .btn-solicitud-aprobar {
+    background: rgba(var(--success-rgb), 0.15);
+}
+
+[data-theme="dark"] .btn-solicitud-rechazar {
+    background: rgba(var(--danger-rgb), 0.15);
+}
+
+[data-theme="dark"] .btn-solicitud-cancelar {
+    background: rgba(var(--text-muted-rgb), 0.15);
+}
+
+/* Botón ver justificación */
+.btn-ver-justificacion {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-left: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-ver-justificacion:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+}
+
+.btn-ver-justificacion i {
+    font-size: 11px;
+}
+
+/* Estilos para el modal de detalles */
+.justificacion-detalle-modal {
+    text-align: left;
+}
+
+.info-usuario-modal {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.info-row-modal {
+    display: flex;
+    margin-bottom: 12px;
+    padding: 5px 0;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.info-row-modal:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.info-label-modal {
+    width: 160px;
+    font-weight: 600;
+    color: #495057;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.info-label-modal i {
+    width: 20px;
+    color: #667eea;
+}
+
+.info-value-modal {
+    flex: 1;
+    color: #212529;
+}
+
+.fecha-badge-modal {
+    background: #e7f3ff;
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 13px;
+    color: #0066cc;
+    display: inline-block;
+}
+
+.justificacion-texto-modal {
+    background: #fff9e6;
+    border-left: 4px solid #ffc107;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 10px;
+}
+
+.justificacion-label-modal {
+    font-weight: 600;
+    color: #856404;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.justificacion-contenido-modal {
+    color: #383d41;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    background: #fff;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+/* Ajustes para el Swal */
+.swal-justificacion-detalle-popup {
+    border-radius: 15px;
+    font-family: inherit;
+}
+
+.btn-justificacion-cerrar {
+    padding: 8px 25px;
+    font-size: 14px;
+}
+
+/* Para Chrome, Safari, Edge, Opera */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0) brightness(0);
+}
+
+/* Para Firefox (si usas un input con clase específica) */
+input[type="date"] {
+  color-scheme: dark; /* Esto ayuda en Firefox */
+}

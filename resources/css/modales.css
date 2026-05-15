@@ -1,0 +1,295 @@
+/* Modal de eliminación */
+.modal-delete-content {
+    max-width: 400px;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+}
+
+.modal-delete-header {
+    background: linear-gradient(135deg, var(--danger) 0%, var(--danger) 100%);
+    padding: 24px 20px;
+    text-align: center;
+}
+
+.modal-delete-icon {
+    width: 64px;
+    height: 64px;
+    background: var(--shadow-sm);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.modal-delete-icon i {
+    font-size: 32px;
+    color: var(--white);
+}
+
+.modal-delete-header h3 {
+    color: var(--white);
+    margin: 0;
+    font-weight: 600;
+    font-size: 1.4rem;
+}
+
+.modal-delete-body {
+    padding: 24px 20px;
+    text-align: center;
+}
+
+.modal-delete-body p {
+    margin: 0 0 8px 0;
+    font-size: 1rem;
+    color: var(--text-primary);
+}
+
+.puesto-nombre {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--danger);
+    background: var(--card-bg);
+    padding: 6px 12px;
+    border-radius: 8px;
+    margin: 8px 0;
+}
+
+.advertencia {
+    margin-top: 16px;
+    color: var(--warning);
+    background: var(--card-bg);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+}
+
+.modal-delete-footer {
+    padding: 16px 20px 24px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    border-top: 1px solid var(--card-bg);
+}
+
+.modal-delete-footer .btn {
+    padding: 8px 24px;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.modal-delete-footer .btn-secondary {
+    background: var(--text-muted);
+    border: none;
+    color: var(--white);
+}
+
+.modal-delete-footer .btn-secondary:hover {
+    background: var(--text-muted);
+}
+
+.modal-delete-footer .btn-danger {
+    background: var(--danger);
+    border: none;
+    color: var(--white);
+}
+
+.modal-delete-footer .btn-danger:hover {
+    background: var(--danger);
+}
+
+
+/* ============================================
+   ESTILOS GLOBALES PARA SWEETALERT
+   ============================================ */
+
+/* Heredar la fuente del body */
+.swal2-popup,
+.swal2-title,
+.swal2-html-container,
+.swal2-confirm,
+.swal2-cancel,
+.swal2-deny,
+.swal2-input,
+.swal2-textarea,
+.swal2-select,
+.swal2-checkbox,
+.swal2-radio,
+.swal2-validation-message {
+  font-family: inherit !important;
+}
+
+/* Popup principal - SIN ANIMACIÓN */
+.swal2-popup {
+  background: var(--card-bg) !important;
+  border-radius: 24px !important;
+  box-shadow: var(--shadow-lg) !important;
+  border: 1px solid var(--border-color) !important;
+  padding: 0 !important;
+  width: 32em !important;
+  /* ❌ ELIMINADO: animation: swalSlideUp 0.3s ease !important; */
+}
+
+/* Header con gradiente */
+.swal2-header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark)) !important;
+  padding: 20px 24px !important;
+  border-radius: 24px 24px 0 0 !important;
+  margin: 0 !important;
+}
+
+/* Título */
+.swal2-title {
+  color: var(--text-primary)!important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Contenido HTML */
+.swal2-html-container {
+  color: var(--text-primary) !important;
+  padding: 24px !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+}
+
+/* Iconos */
+.swal2-icon.swal2-success {
+  border-color: var(--success) !important;
+  color: var(--success) !important;
+}
+
+.swal2-icon.swal2-error {
+  border-color: var(--danger) !important;
+  color: var(--danger) !important;
+}
+
+.swal2-icon.swal2-warning {
+  border-color: var(--warning) !important;
+  color: var(--warning) !important;
+}
+
+.swal2-icon.swal2-info {
+  border-color: var(--info) !important;
+  color: var(--info) !important;
+}
+
+.swal2-icon.swal2-question {
+  border-color: var(--purple) !important;
+  color: var(--purple) !important;
+}
+
+/* Contenedor de botones */
+.swal2-actions {
+  padding: 20px 24px !important;
+  border-top: 1px solid var(--border-color) !important;
+  gap: 12px !important;
+  background: rgba(var(--primary-rgb), 0.02) !important;
+  margin: 0 !important;
+  border-radius: 0 0 24px 24px !important;
+}
+
+/* Botón Confirmar */
+.swal2-confirm {
+  background: var(--primary) !important;
+  color: var(--white) !important;
+  border-radius: 12px !important;
+  padding: 12px 24px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  border: none !important;
+  transition: var(--transition) !important;
+  box-shadow: var(--shadow-primary) !important;
+}
+
+.swal2-confirm:hover {
+  background: var(--primary-dark) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(var(--primary-rgb), 0.4) !important;
+}
+
+/* Botón Cancelar */
+.swal2-cancel {
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 12px !important;
+  padding: 12px 24px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  transition: var(--transition) !important;
+}
+
+.swal2-cancel:hover {
+  background: var(--hover-bg) !important;
+  color: var(--text-primary) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Botón Cerrar (X) */
+.swal2-close {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: var(--white) !important;
+  font-size: 24px !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 12px !important;
+  transition: var(--transition) !important;
+}
+
+.swal2-close:hover {
+  background: rgba(255, 255, 255, 0.3) !important;
+  transform: rotate(90deg) !important;
+}
+
+/* Backdrop - SIN ANIMACIÓN */
+.swal2-container.swal2-backdrop-show {
+  background: rgba(0, 0, 0, 0.5) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+/* Inputs */
+.swal2-input,
+.swal2-textarea,
+.swal2-select {
+  background: var(--input-bg) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 12px !important;
+  color: var(--text-primary) !important;
+  padding: 12px !important;
+  transition: var(--transition) !important;
+}
+
+.swal2-input:focus,
+.swal2-textarea:focus,
+.swal2-select:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.1) !important;
+  outline: none !important;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .swal2-popup {
+    width: 90% !important;
+    border-radius: 20px !important;
+  }
+  
+  .swal2-actions {
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+  
+  .swal2-confirm,
+  .swal2-cancel,
+  .swal2-deny {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}
